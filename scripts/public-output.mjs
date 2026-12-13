@@ -1,4 +1,4 @@
-import { books, annexSource, annexUrl } from '../data/books.mjs';
+import { books, annexSource, annexUrl, annexImage } from '../data/books.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { root, loadCatalog, isPublicProduct } from './catalog.mjs';
@@ -63,7 +63,8 @@ export function publicPlan(data = loadCatalog()) {
     assets.add(product.image.display.slice(1));
   }
   for (const project of data.projects.filter(p=>p.public)) { if(project.icon) assets.add(project.icon.display.slice(1)); if(project.banner) assets.add(project.banner.display.slice(1)); }
-  for (const book of books) { const image=data.products.find(p=>p.id===book.imageId)?.image; if(image) assets.add(image.display.slice(1)); }
+  for (const book of books) { if(book.image) assets.add(book.image.display.slice(1)); }
+  assets.add(annexImage.display.slice(1));
   const downloads = fs.existsSync(path.join(root,annexSource)) ? [{source:annexSource,target:annexUrl.slice(1)}] : [];
   const routes = ['/ayuda/', '/libros/', '/', '/tienda/', '/apps-y-juegos/', '/links/', ...data.categories.map(c=>'/'+c.id+'/'), ...data.products.filter(isPublicProduct).map(p=>'/productos/'+p.slug+'/'), ...legacyRoutes.map(p=>'/'+p), ...data.projects.filter(p=>p.public && !legacyRoutes.includes(p.detailPath.slice(1))).map(p=>p.detailPath)];
   const files = [...routes.map(r=>r.slice(1)+'index.html'), '404.html','sitemap.xml','robots.txt','CNAME','.nojekyll', ...assets, ...downloads.map(d=>d.target)];
