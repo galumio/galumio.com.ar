@@ -1,0 +1,70 @@
+[
+  {
+    "route": "/",
+    "status": 200,
+    "width": 375,
+    "scrollWidth": 375,
+    "brokenImages": [],
+    "mobileMenu": "Inicio\nDestacados\nLibros\nLibros en Amazon\nAyuda\nRedes\nContacto",
+    "errors": []
+  },
+  {
+    "route": "/links/",
+    "status": 200,
+    "width": 375,
+    "scrollWidth": 375,
+    "brokenImages": [],
+    "mobileMenu": "Inicio\nDestacados\nLibros\nLibros en Amazon\nAyuda\nRedes\nContacto",
+    "errors": []
+  },
+  {
+    "route": "/ayuda/",
+    "status": 200,
+    "width": 375,
+    "scrollWidth": 375,
+    "brokenImages": [],
+    "mobileMenu": "Inicio\nDestacados\nLibros\nLibros en Amazon\nAyuda\nRedes\nContacto",
+    "errors": []
+  },
+  {
+    "route": "/libros/",
+    "status": 200,
+    "width": 375,
+    "scrollWidth": 375,
+    "brokenImages": [],
+    "mobileMenu": "Inicio\nDestacados\nLibros\nLibros en Amazon\nAyuda\nRedes\nContacto",
+    "errors": []
+  },
+  {
+    "route": "/",
+    "status": 200,
+    "width": 1440,
+    "scrollWidth": 1440,
+    "brokenImages": [],
+    "errors": []
+  },
+  {
+    "route": "/links/",
+    "status": 200,
+    "width": 1440,
+    "scrollWidth": 1440,
+    "brokenImages": [],
+    "errors": []
+  },
+  {
+    "route": "/ayuda/",
+    "status": 200,
+    "width": 1440,
+    "scrollWidth": 1440,
+    "brokenImages": [],
+    "errors": []
+  },
+  {
+    "route": "/libros/",
+    "status": 200,
+    "width": 1440,
+    "scrollWidth": 1440,
+    "brokenImages": [],
+    "errors": []
+  }
+]
