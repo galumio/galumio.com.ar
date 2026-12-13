@@ -1,0 +1,46 @@
+[
+  {
+    "file": "public/descargas/Anexo_Cuando_no_sabes_como_pedir_ayuda.pdf",
+    "sha256": "16d3e437d69e8b53dbc4fbf686c9345db83a0ce1bfb2efefb8d3750fa1f50f48"
+  },
+  {
+    "file": "assets/tapas/Anexo_Cuando_no_sabes_como_pedir_ayuda_tapa.jpg",
+    "sha256": "106071d7313f1ecfce1ec78967f96540a1e2c274ba89962964351ac0107563a6"
+  },
+  {
+    "file": "assets/tapas/guia1-me-cuesta-que-me-mires.jpg",
+    "sha256": "c4c9a98aeb578621dc0d8831c9f5b27d41cd5336fb0c540041f8188401c3bcca"
+  },
+  {
+    "file": "assets/tapas/guia2-decir-que-no-sin-culpa.jpg",
+    "sha256": "be4529d34bb0acbc4bdaef27dcabfaeba508f2a8907f346aef7a89d792a1d54c"
+  },
+  {
+    "file": "assets/tapas/guide1-when-you-look-at-me.jpg",
+    "sha256": "af58d57494eb3694af6291bf5563b09aa57cb8b602e07abe69b9866c1d4ad4f7"
+  },
+  {
+    "file": "assets/tapas/guide2-saying-no-without-guilt.jpg",
+    "sha256": "d8a21915d9e86e81f75e75c8b9d3e6636cab868fcbb67dd80604a52d4cbbbb76"
+  },
+  {
+    "file": "assets/tapas/milo-bye-bye-diapers.jpg",
+    "sha256": "3be2dfb9a3147053909f6b77b3c3fd81505dd1de6e204dc9123caeb5f0bb2388"
+  },
+  {
+    "file": "assets/tapas/milo-deja-el-panal.jpg",
+    "sha256": "52c66be42a5b4aeb12719d81f27b3d87bcb299003b79590d4d9c4330b90ff350"
+  },
+  {
+    "file": "assets/tapas/safari-baby-actividades.jpg",
+    "sha256": "79a230e08db1edb5e700d46415f1bcd932eb66b19378aafaf617efd51833023d"
+  },
+  {
+    "file": "assets/tapas/safari-baby-activity-book.jpg",
+    "sha256": "688f047f342f7a26a27f5652bffc96ea37893d2d5e0aa4e84e7642f15094b787"
+  },
+  {
+    "file": "data/web_ayuda_lineas.md",
+    "sha256": "589f71efb5b0a8f27769c63a695a140510e3a1df6715cdc96f825d6209ac3470"
+  }
+]

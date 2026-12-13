@@ -41,11 +41,11 @@ test('Excel: conserva categorías anteriores y texto UTF-8 sin corrupción',()=>
  }
 });
 
-test('Excel: 36 rutas coherentes y sin caracteres mal codificados en HTML',()=>{
+test('Excel: 38 rutas coherentes y sin caracteres mal codificados en HTML',()=>{
  const htmlFiles=[];
  function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else if(e.name.endsWith('.html'))htmlFiles.push(p);}}
- walk(distRoot);assert.equal(htmlFiles.length,37); // 36 páginas y 404.
- const sitemap=read('sitemap.xml');assert.equal([...sitemap.matchAll(/<loc>/g)].length,36);
+ walk(distRoot);assert.equal(htmlFiles.length,39); // 38 páginas y 404.
+ const sitemap=read('sitemap.xml');assert.equal([...sitemap.matchAll(/<loc>/g)].length,38);
  for(const file of htmlFiles)assert.doesNotMatch(fs.readFileSync(file,'utf8'),/\uFFFD|\u00C3[\u0080-\u00BF]|\u00C2[\u0080-\u00BF]/,file);
  for(const id of ['photography-job-payment-tracker','service-estimate-profit-manager']){
   const html=read('herramientas-para-negocios/index.html');assert.ok(html.includes('href="/productos/'+id+'/"'));

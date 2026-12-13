@@ -40,7 +40,7 @@ test('portada original intacta y ningún PDF premium en salida',()=>{
  const original=fs.readFileSync(path.join(root,product.image.original));assert.equal(crypto.createHash('sha256').update(original).digest('hex'),'d19b8d3ddf771bbd1b2040d7eb628055f18eabdf9b84c5a51a2a1937e48c75e6');
  assert.equal(original.readUInt32BE(16),1131);assert.equal(original.readUInt32BE(20),1600);assert.equal(product.image.width,800);assert.equal(product.image.height,1132);
  assert.ok(publicPlan().assets.includes(product.image.display.slice(1)));assert.ok(!publicPlan().assets.includes(product.image.original.slice(1)));
- for(const file of listFiles(distRoot))assert.doesNotMatch(file,/\.(pdf|zip)$/i);
+ for(const file of listFiles(distRoot))if(file!=='descargas/Anexo_Cuando_no_sabes_como_pedir_ayuda.pdf')assert.doesNotMatch(file,/\.(pdf|zip)$/i);
  assert.ok(!fs.existsSync(path.join(distRoot,'data/drafts.json')));
  assert.deepEqual(fs.readdirSync(path.join(root,'assets/images/products',id)).sort(),['cover-web.jpg','cover.png']);
 });
