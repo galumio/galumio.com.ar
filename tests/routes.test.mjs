@@ -7,7 +7,7 @@ import {root,loadCatalog,isPublicProduct} from '../scripts/catalog.mjs';
 import {createServer} from '../scripts/serve.mjs';
 const data=loadCatalog();
 const legacy=['/astria/','/astria/privacidad/','/astria/soporte/','/biblia-viva/','/biblia-viva/privacidad/','/studio/','/studio/safari-baby/'];
-const routes=['/','/tienda/','/apps-y-juegos/','/causelink/','/links/',...data.categories.map(c=>'/'+c.id+'/'),...data.products.filter(isPublicProduct).map(p=>'/productos/'+p.slug+'/'),...legacy];
+const routes=['/ayuda/','/libros/','/','/tienda/','/apps-y-juegos/','/causelink/','/links/',...data.categories.map(c=>'/'+c.id+'/'),...data.products.filter(isPublicProduct).map(p=>'/productos/'+p.slug+'/'),...legacy];
 const read=url=>fs.readFileSync(path.join(distRoot,url,'index.html'),'utf8');
 function tags(html,name){return [...html.matchAll(new RegExp('<'+name+'\\b[^>]*>','g'))].map(m=>m[0]);}
 function attr(tag,name){return tag.match(new RegExp('(?:^|\\s)'+name+'="([^"]*)"'))?.[1];}
@@ -17,7 +17,7 @@ test('todas las rutas tienen SEO, semántica y acceso al contenido',()=>{
 });
 test('rutas, anclas, estilos, scripts e imágenes internas resuelven',()=>{
  for(const url of routes){const html=read(url);for(const m of html.matchAll(/\b(?:href|src)="([^"]+)"/g)){
-   const value=m[1];if(/^(https?:|mailto:)/.test(value))continue;
+   const value=m[1];if(/^(https?:|mailto:|tel:)/.test(value))continue;
    const target=new URL(value,'https://galumio.com.ar'+url);let file=path.join(distRoot,decodeURIComponent(target.pathname));
    assert.ok(fs.existsSync(file),url+' → '+value);if(fs.statSync(file).isDirectory())file=path.join(file,'index.html');assert.ok(fs.existsSync(file),file);
    if(target.hash)assert.ok(fs.readFileSync(file,'utf8').includes('id="'+target.hash.slice(1)+'"'),url+' ancla '+value);

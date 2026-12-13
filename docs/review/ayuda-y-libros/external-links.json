@@ -1,0 +1,77 @@
+[
+  {
+    "url": "https://payhip.com/b/Dybzq",
+    "status": 403,
+    "finalUrl": "https://payhip.com/b/Dybzq"
+  },
+  {
+    "url": "https://www.amazon.com/dp/B0HVDJKGTR",
+    "status": 200,
+    "finalUrl": "https://www.amazon.com/dp/B0HVDJKGTR"
+  },
+  {
+    "url": "https://payhip.com/b/hCPR3",
+    "status": 403,
+    "finalUrl": "https://payhip.com/b/hCPR3"
+  },
+  {
+    "url": "https://www.amazon.com/dp/B0HV985W89",
+    "status": 200,
+    "finalUrl": "https://www.amazon.com/dp/B0HV985W89"
+  },
+  {
+    "url": "https://payhip.com/b/z1N6M",
+    "status": 403,
+    "finalUrl": "https://payhip.com/b/z1N6M"
+  },
+  {
+    "url": "https://payhip.com/b/7r20I",
+    "status": 403,
+    "finalUrl": "https://payhip.com/b/7r20I"
+  },
+  {
+    "url": "https://payhip.com/b/FtgvM",
+    "status": 403,
+    "finalUrl": "https://payhip.com/b/FtgvM"
+  },
+  {
+    "url": "https://payhip.com/b/2WUTC",
+    "status": 403,
+    "finalUrl": "https://payhip.com/b/2WUTC"
+  },
+  {
+    "url": "https://www.amazon.com/dp/B0HVCT6N98",
+    "status": 200,
+    "finalUrl": "https://www.amazon.com/dp/B0HVCT6N98"
+  },
+  {
+    "url": "https://payhip.com/b/Y9T5P",
+    "status": 403,
+    "finalUrl": "https://payhip.com/b/Y9T5P"
+  },
+  {
+    "url": "https://www.amazon.com/dp/B0HVSMNBKG",
+    "status": 200,
+    "finalUrl": "https://www.amazon.com/dp/B0HVSMNBKG"
+  },
+  {
+    "url": "https://pay.hotmart.com/B108695914W",
+    "status": 200,
+    "finalUrl": "https://pay.hotmart.com/B108695914W"
+  },
+  {
+    "url": "https://payhip.com/GalumioStudio",
+    "status": 403,
+    "finalUrl": "https://payhip.com/GalumioStudio"
+  },
+  {
+    "url": "https://www.amazon.com/dp/B0HTQW59WH",
+    "status": 200,
+    "finalUrl": "https://www.amazon.com/dp/B0HTQW59WH"
+  },
+  {
+    "url": "https://www.amazon.com/dp/B0HTQXB9RL",
+    "status": 200,
+    "finalUrl": "https://www.amazon.com/dp/B0HTQXB9RL"
+  }
+]

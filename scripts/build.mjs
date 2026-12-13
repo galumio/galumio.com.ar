@@ -1,3 +1,5 @@
+import { helpPage, booksPage } from '../templates/help-books.mjs';
+import { annexSource } from '../data/books.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { root, loadCatalog, validateCatalog, verifiedOffer, isPublicProduct } from './catalog.mjs';
@@ -7,7 +9,7 @@ import { validateOutput } from './validate-dist.mjs';
 const source=loadCatalog();
 const data={...source,products:source.products.filter(isPublicProduct)};
 const errors=validateCatalog(source); if(errors.length) throw new Error(errors.join('\n'));
-const plan=publicPlan(data);
+const plan=publicPlan(source);
 // Validar todas las fuentes antes de reemplazar la salida anterior.
 for (const file of plan.assets) { if (!fs.existsSync(path.join(root,file))) throw new Error('Recurso público faltante: '+file); }
 resetDist();
@@ -22,6 +24,12 @@ page('/tienda/','Tienda','Explorá el catálogo de productos digitales de Galumi
 for(const c of data.categories)page('/'+c.id+'/',c.title,c.description,catalogPage(data,c));
 page('/apps-y-juegos/','Apps y juegos','Conocé Astria, Biblia Viva y los proyectos de Galumio, con información sobre sus estados.',projectsPage(data));
 page('/links/','Todos nuestros links','Encontrá la tienda, las colecciones y los proyectos de Galumio Studio en un solo lugar.',linksPage(data));
+function readingPage(url,title,description,body) {
+ const html=layout({url,title,description,body}).replace('<script src="/assets/js/site.js" defer></script>','<link rel="stylesheet" href="/assets/css/reading.css">');
+ save(url,html);
+}
+readingPage('/ayuda/','¿Necesitás ayuda?','Líneas de ayuda y recursos gratuitos, sin pedir datos.',helpPage(source,fs.existsSync(path.join(root,annexSource))));
+readingPage('/libros/','Libros y guías','Autoayuda, cuentos Safari Baby y libros de actividades.',booksPage(source));
 for(const p of data.products){
  const url='/productos/'+p.slug+'/';
  const schema={'@context':'https://schema.org','@type':'Product',name:p.title,description:p.description,url:origin+url,brand:{'@type':'Brand',name:'Galumio Studio'}};

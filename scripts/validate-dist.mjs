@@ -31,7 +31,7 @@ export function validateOutput(directory = distRoot, plan = publicPlan()) {
   const ids=new Map(htmlFiles.map(file=>[file,new Set([...read(file).matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]))]));
   function checkReference(source,value) {
     value=value.replaceAll('&amp;','&');
-    if(value.startsWith('mailto:'))return;
+    if(value.startsWith('mailto:') || /^tel:\+?[0-9]+$/.test(value))return;
     let url;
     try {url=new URL(value,domain+'/'+source);}catch{errors.push(source+': URL inválida');return;}
     if(!['https:','http:'].includes(url.protocol)){errors.push(source+': protocolo no permitido');return;}

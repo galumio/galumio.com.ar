@@ -41,9 +41,10 @@ test('vista previa privada sirve el borrador con noindex sin exponer fuentes ni 
  }finally{await new Promise(resolve=>server.close(resolve));}
 });
 
-test('bundle pendiente se conserva privado y no aparece en ninguna página o recurso público',()=>{
+test('bundle no publica ficha ni ofertas antiguas; su tapa se permite en el nuevo catálogo',()=>{
  const p=data.products.find(p=>p.id==='leo-bundle-bilingue');assert.equal(p.visibility,'hidden');assert.equal(p.publicationStatus,'unknown');assert.equal(data.products.length,19);assert.equal(data.products.filter(isPublicProduct).length,18);
  for(const file of listFiles(distRoot)){
+  if(file==='assets/images/catalog/leo-bilingual-bundle.jpg' || file==='libros/index.html')continue;
   assert.doesNotMatch(file,/leo-bilingual-bundle|leo-bundle-bilingue/);
   if(/\.(html|xml)$/.test(file))assert.doesNotMatch(fs.readFileSync(path.join(distRoot,file),'utf8'),/leo-bilingual-bundle|leo-bundle-bilingue|3D0xE|4586417743/);
  }
