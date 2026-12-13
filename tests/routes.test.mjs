@@ -42,7 +42,7 @@ test('portada simplificada: cuatro compras y navegación por anclas',()=>{
  assert.equal((html.match(/aria-label="Comprar /g)||[]).length,4);
  assert.ok(!/Astria|Biblia Viva/.test(html));
  for(const text of ['USD 5,90','USD 4,90','Novelas de Gael Beltra','Libros de Galumio Studio','https://www.instagram.com/galumiostudio/','https://ar.pinterest.com/galumiostudio/'])assert.ok(html.includes(text));
- for(const nav of html.matchAll(/<nav\b[^>]*>([\s\S]*?)<\/nav>/g))for(const link of nav[1].matchAll(/href="([^"]+)"/g))assert.ok(link[1].startsWith('#'));
+ for(const nav of html.matchAll(/<nav\b[^>]*>([\s\S]*?)<\/nav>/g))for(const link of nav[1].matchAll(/href="([^"]+)"/g))assert.ok(link[1].startsWith('#') || ['/libros/','/ayuda/'].includes(link[1]));
  for(const asin of ['B0HPZLBH4D','B0HNDY9RVM','B0HP83C3NP','B0HBND5DYW','B0HMJJFK2V','B0HMJN3QQK','B0HN2LDBXD','B0HN2DZ2GV','B0HMJRKF8X','B0HNGSM89H'])assert.ok(html.includes('https://www.amazon.com/dp/'+asin));
 });
 

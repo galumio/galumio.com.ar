@@ -61,7 +61,7 @@ for(const route of legacyPaths){
  const title=html.match(/<title>([\s\S]*?)<\/title>/)[1];
  const description=html.match(/name="description"\s+content="([^"]*)"/)?.[1] || title;
  html=html.replace('</head>','<link rel="canonical" href="'+origin+'/'+route+'"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+description+'"><meta property="og:type" content="website"><meta property="og:url" content="'+origin+'/'+route+'"><meta property="og:site_name" content="Galumio Studio"><meta property="og:image" content="'+origin+'/assets/images/catalog/leo-friends-scene.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/assets/css/legacy.css"></head>');
- html=html.replace('<body>','<body><a class="skip-link" href="#contenido">Saltar al contenido</a><nav class="studio-navigation" aria-label="Navegación de Galumio Studio"><a href="/">Galumio Studio</a><span><a href="/tienda/">Tienda</a><a href="/apps-y-juegos/">Apps y juegos</a><a href="/links/">Links</a></span></nav>');
+ html=html.replace('<body>','<body><a class="skip-link" href="#contenido">Saltar al contenido</a><nav class="studio-navigation" aria-label="Navegación de Galumio Studio"><a href="/">Galumio Studio</a><span><a href="/tienda/">Tienda</a><a href="/libros/">Libros</a><a href="/ayuda/">Ayuda</a><a href="/apps-y-juegos/">Apps y juegos</a><a href="/links/">Links</a></span></nav>');
  html=html.replace('<main>','<main id="contenido" tabindex="-1">');
  html=html.replace(/<nav>/g,'<nav aria-label="Navegación de esta página">');
  html=html.replace(/<img\b[^>]*>/g,tag=>{

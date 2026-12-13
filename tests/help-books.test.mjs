@@ -44,7 +44,7 @@ test('catálogo muestra todos los libros y destinos exactos, con pestañas prote
  for(const book of books)for(const [,url] of book.offers)assert.ok(html.includes('href="'+url+'" target="_blank" rel="noopener"'),url);
  assert.equal((html.match(/class="reading-placeholder"/g)||[]).length,5);
  for(const book of books.filter(b=>b.image))assert.ok(html.includes(book.image.display));
- const links=read('links');
+ const links=read('links').split('aria-label="Destinos de Galumio">')[1];
  assert.ok(links.indexOf('href="/ayuda/"')<links.indexOf('href="/libros/"'));
  assert.ok(links.indexOf('href="/libros/"')<links.indexOf('class="planillas-highlight"'));
 });
