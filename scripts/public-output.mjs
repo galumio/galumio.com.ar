@@ -1,3 +1,4 @@
+import { annexLandingUrl } from '../templates/annex.mjs';
 import { books, annexSource, annexUrl, annexImage } from '../data/books.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -66,11 +67,11 @@ export function publicPlan(data = loadCatalog()) {
   for (const book of books) { if(book.image) assets.add(book.image.display.slice(1)); }
   assets.add(annexImage.display.slice(1));
   const downloads = fs.existsSync(path.join(root,annexSource)) ? [{source:annexSource,target:annexUrl.slice(1)}] : [];
-  const routes = ['/ayuda/', '/libros/', '/', '/tienda/', '/apps-y-juegos/', '/links/', ...data.categories.map(c=>'/'+c.id+'/'), ...data.products.filter(isPublicProduct).map(p=>'/productos/'+p.slug+'/'), ...legacyRoutes.map(p=>'/'+p), ...data.projects.filter(p=>p.public && !legacyRoutes.includes(p.detailPath.slice(1))).map(p=>p.detailPath)];
+  const routes = [annexLandingUrl, '/ayuda/', '/libros/', '/', '/tienda/', '/apps-y-juegos/', '/links/', ...data.categories.map(c=>'/'+c.id+'/'), ...data.products.filter(isPublicProduct).map(p=>'/productos/'+p.slug+'/'), ...legacyRoutes.map(p=>'/'+p), ...data.projects.filter(p=>p.public && !legacyRoutes.includes(p.detailPath.slice(1))).map(p=>p.detailPath)];
   const files = [...routes.map(r=>r.slice(1)+'index.html'), '404.html','sitemap.xml','robots.txt','CNAME','.nojekyll', ...assets, ...downloads.map(d=>d.target)];
   if (new Set(files).size !== files.length) throw new Error('Rutas de salida duplicadas');
   for (const file of files) inside(distRoot,file);
-  return { files:files.sort(), assets:[...assets].sort(), routes, manifest, downloads };
+  return { files:files.sort(), assets:[...assets].sort(), routes, indexableRoutes:routes.filter(route=>route!==annexLandingUrl), manifest, downloads };
 }
 export function copyPublicAssets(plan) {
   for (const file of [...plan.assets,'CNAME']) {

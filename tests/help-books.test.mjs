@@ -1,3 +1,4 @@
+import { annexLandingUrl } from '../templates/annex.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -17,7 +18,7 @@ test('el texto editorial se conserva íntegro al renderizar Markdown',()=>{
  assert.equal(normalize(actual),normalize(expected));
 });
 test('el anexo se descarga por HTTP como PDF completo y las tapas son copias íntegras',async()=>{
- const html=read('ayuda');assert.ok(html.includes('href="'+annexUrl+'" download'));
+ const html=read('ayuda');assert.ok(html.includes('href="'+annexLandingUrl+'"'));
  const server=createServer();await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  try{
   const response=await fetch('http://127.0.0.1:'+server.address().port+annexUrl);
@@ -29,14 +30,14 @@ test('el anexo se descarga por HTTP como PDF completo y las tapas son copias ín
 test('ayuda conserva los contactos y no exige datos ni descarga para verlos',()=>{
  const html=read('ayuda');
  for(const value of ['tel:08009990091','tel:135','tel:08003451435','tel:+541152751135','tel:144','tel:911','https://wa.me/5491127716463','https://findahelpline.com','12/12/2026','Este material no reemplaza la atención de un profesional de la salud'])assert.ok(html.includes(value),value);
- assert.doesNotMatch(html,/<form|<input|<script/);
+ assert.doesNotMatch(html,/<form|<input/);
  assert.ok(html.indexOf('tel:911')<html.indexOf('id="anexo"'));
 });
 test('la descarga solo se ofrece cuando existe el anexo; siempre es gratis y directa',()=>{
  const data=loadCatalog();
- assert.ok(!helpPage(data,false).includes('href="'+annexUrl+'"'));
+ assert.ok(!helpPage(data,false).includes('href="'+annexLandingUrl+'"'));
  assert.match(helpPage(data,false),/disabled aria-describedby="annex-pending"/);
- assert.ok(helpPage(data,true).includes('href="'+annexUrl+'" download'));
+ assert.ok(helpPage(data,true).includes('href="'+annexLandingUrl+'"'));
 });
 test('catálogo muestra todos los libros y destinos exactos, con pestañas protegidas',()=>{
  const html=read('libros');

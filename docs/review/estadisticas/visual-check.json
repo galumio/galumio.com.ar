@@ -1,0 +1,34 @@
+[
+  {
+    "route": "/ayuda/",
+    "status": 200,
+    "width": 375,
+    "scrollWidth": 375,
+    "brokenImages": [],
+    "errors": []
+  },
+  {
+    "route": "/descargas/anexo-ayuda/",
+    "status": 200,
+    "width": 375,
+    "scrollWidth": 375,
+    "brokenImages": [],
+    "errors": []
+  },
+  {
+    "route": "/ayuda/",
+    "status": 200,
+    "width": 1440,
+    "scrollWidth": 1440,
+    "brokenImages": [],
+    "errors": []
+  },
+  {
+    "route": "/descargas/anexo-ayuda/",
+    "status": 200,
+    "width": 1440,
+    "scrollWidth": 1440,
+    "brokenImages": [],
+    "errors": []
+  }
+]

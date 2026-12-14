@@ -1,3 +1,5 @@
+import { addAnalytics } from '../templates/analytics.mjs';
+import { annexPage, annexLandingUrl } from '../templates/annex.mjs';
 import { helpPage, booksPage } from '../templates/help-books.mjs';
 import { annexSource } from '../data/books.mjs';
 import fs from 'node:fs';
@@ -29,6 +31,7 @@ function readingPage(url,title,description,body) {
  save(url,html);
 }
 readingPage('/ayuda/','¿Necesitás ayuda?','Líneas de ayuda y recursos gratuitos, sin pedir datos.',helpPage(source,fs.existsSync(path.join(root,annexSource))));
+page(annexLandingUrl,'Anexo gratis: Cuando no sabés cómo pedir ayuda','Leé o descargá el anexo gratuito.',annexPage(),{noindex:true});
 readingPage('/libros/','Libros y guías','Autoayuda, cuentos Safari Baby y libros de actividades.',booksPage(source));
 for(const p of data.products){
  const url='/productos/'+p.slug+'/';
@@ -83,6 +86,9 @@ for(const route of legacyPaths){
 fs.writeFileSync(path.join(distRoot,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.filter(r=>r.indexable).map(r=>'<url><loc>'+origin+r.url+'</loc></url>').join('')+'</urlset>\n');
 fs.writeFileSync(path.join(distRoot,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 fs.writeFileSync(path.join(distRoot,'404.html'),layout({title:'Página no encontrada',description:'Volvé al catálogo de Galumio Studio.',url:'/404.html',noindex:true,body:'<section class="shell contact-section"><p class="eyebrow">Error 404</p><h1>Esta página no está acá.</h1><p class="lead">Podés seguir explorando nuestras creaciones en la tienda.</p><a class="button primary" href="/tienda/">Ir a la tienda</a></section>'}));
+for(const file of plan.files.filter(file=>file.endsWith('.html'))){
+ const target=inside(distRoot,file);fs.writeFileSync(target,addAnalytics(fs.readFileSync(target,'utf8')));
+}
 const outputErrors=validateOutput(distRoot,plan);
 if(outputErrors.length) throw new Error(outputErrors.join('\n'));
 console.log('Generadas en dist/ '+routes.length+' páginas, sitemap, robots y 404. CNAME conservado.');
