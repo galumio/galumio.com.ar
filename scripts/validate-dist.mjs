@@ -59,7 +59,7 @@ export function validateOutput(directory = distRoot, plan = publicPlan()) {
   }
   if(actual.has('sitemap.xml')){
     const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-    const required=plan.routes.map(route=>domain+route);
+    const required=(plan.indexableRoutes || plan.routes).map(route=>domain+route);
     if(urls.length!==required.length || new Set(urls).size!==urls.length || required.some(url=>!urls.includes(url)))errors.push('Sitemap incompleto o con rutas inesperadas');
     for(const url of urls)checkReference('sitemap.xml',url);
   }

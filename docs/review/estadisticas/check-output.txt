@@ -1,0 +1,117 @@
+
+> galumio-studio@1.0.0 check
+> npm run validate && npm run build && npm run validate:dist && npm test
+
+
+> galumio-studio@1.0.0 validate
+> node scripts/validate.mjs
+
+Catálogo válido: 19 productos, 6 proyectos.
+
+> galumio-studio@1.0.0 build
+> node scripts/build.mjs
+
+Generadas en dist/ 39 páginas, sitemap, robots y 404. CNAME conservado.
+
+> galumio-studio@1.0.0 validate:dist
+> node scripts/validate-dist.mjs
+
+dist/ válido: 39 páginas, 404 y 88 archivos públicos permitidos.
+
+> galumio-studio@1.0.0 test
+> node --test --test-concurrency=1 tests/*.test.mjs
+
+✔ Cloudflare se prepara una sola vez en cada HTML, incluidas páginas históricas y 404 (399.4193ms)
+✔ marcador no carga Cloudflare; token válido activa módulo y rechaza contenido inyectable (0.6389ms)
+✔ intermedia sirve el visor y el enlace directo sin redirección ni indexación (77.8313ms)
+✔ app-ads.txt conserva la entrada AdMob y se sirve como texto plano desde dist (49.8235ms)
+✔ solo tres apps públicas; proyectos ocultos se conservan en datos (414.1393ms)
+✔ fichas y catálogo enlazan estados reales sin descargas ni capturas ficticias (47.8836ms)
+✔ se rechazan recursos, visibilidad y descargas sin validación (34.3848ms)
+✔ Astria usa marca original y banner promocional, sin publicar sus originales (45.6595ms)
+✔ CauseLink usa identidad oficial y atribuye validación al propietario (23.3261ms)
+✔ Biblia Viva presenta seis historias infantiles verificadas y conserva privacidad y estado (22.7914ms)
+✔ generación repetible y fuentes históricas fieles al sitio anterior (3516.3388ms)
+✔ catálogo real válido con productos y proyectos solicitados (13.8321ms)
+✔ rechaza IDs y slugs duplicados (7.4868ms)
+✔ rechaza categorías inexistentes y estados inventados (13.9454ms)
+✔ publicación necesita fuente; enlace verificado necesita fecha y URL (29.0599ms)
+✔ rechaza hosts ajenos, javascript, http, credenciales y falsos subdominios (44.8981ms)
+✔ no admite precio sin verificación, moneda o importe válidos (26.5326ms)
+✔ imágenes originales deben existir y tener alternativa y dimensiones (22.7039ms)
+✔ pendientes no producen enlaces de compra ni precios ficticios (0.7302ms)
+✔ Etsy, Payhip y Amazon verificados pueden generar botones (19.1184ms)
+✔ contenido del catálogo se escapa al generar HTML (16.7175ms)
+✔ CNAME y activos originales se conservan (1.2251ms)
+✔ datos incompletos producen errores útiles y fechas imposibles se rechazan (19.8013ms)
+✔ filtros combinan búsqueda sin tildes, idioma y formato; reset recupera todo (3.0351ms)
+✔ compartir copia la URL canónica cuando no existe Web Share (0.8257ms)
+✔ compartir maneja cancelación y errores sin prometer éxito (1.3484ms)
+✔ sin APIs de compartir, el control progresivo permanece oculto (0.6119ms)
+✔ enlaces y precios del propietario corresponden a cada edición sin cruzar idiomas (2.1544ms)
+✔ las fichas generadas muestran solo los botones comerciales autorizados (47.5163ms)
+✔ links destaca las cinco fichas antes de las categorías y conserva los otros destinos (9.6937ms)
+✔ tiendas sin URL o sin evidencia no producen botones (17.3359ms)
+✔ referencia y comprobación HTTP son datos separados y validados (22.3295ms)
+✔ se conservan todos los productos y proyectos previos y la URL española de IA (0.275ms)
+✔ seis enlaces Payhip nuevos respetan edición, evidencia y precios no informados (0.3335ms)
+✔ el pack confirmado de doce animales es único y conserva su ficha histórica (0.1871ms)
+✔ nuevas fichas ofrecen solo Payhip y aparecen en tienda y categoría sin saturar links (122.7259ms)
+✔ dist contiene exclusivamente la lista pública y ninguna fuente interna (895.6913ms)
+✔ el validador rechaza filtraciones, incluso directorios internos vacíos (3129.1659ms)
+✔ archivos permitidos también se revisan para claves y rutas locales (3797.5343ms)
+✔ detecta recursos y anclas rotas, diferencias de mayúsculas y sitemap incompleto (5112.922ms)
+✔ rechaza enlaces simbólicos y no limpia fuera de dist (658.0298ms)
+✔ reconstruir elimina restos previos de dist sin modificar archivos de origen (3241.5326ms)
+✔ el paquete funciona fuera del repositorio: rutas y activos propios; archivos internos dan 404 (2081.5414ms)
+✔ descripciones conservan ediciones, imágenes, disponibilidad y ofertas originales (3.8692ms)
+✔ cada ficha muestra contenido ampliado, público, beneficios y SEO propio (17.3363ms)
+✔ borrador privado jamás entra en salida pública, sitemap ni ofertas (49.1094ms)
+✔ vista previa privada sirve el borrador con noindex sin exponer fuentes ni archivos premium (58.618ms)
+✔ bundle no publica ficha, ofertas antiguas ni tapa pendiente (45.0368ms)
+✔ nuevo ebook conserva exactamente los doce productos anteriores (2.8823ms)
+✔ final publicado tiene contenido confirmado, precio y solo Payhip (1.6232ms)
+✔ tienda, categoría y filtros permiten encontrar el ebook (14.5811ms)
+✔ portada original intacta y ningún PDF premium en salida (23.4255ms)
+✔ everyday AI: conserva íntegros los quince productos previos (2.4731ms)
+✔ everyday AI: fichas independientes, precios centralizados y destinos exclusivos (2.5141ms)
+✔ everyday AI: originales intactos y portadas web presentes en fichas y categorías (5.1114ms)
+✔ Excel: conserva íntegros los diecisiete productos previos (3.9545ms)
+✔ Excel: fichas, requisitos, precios, botones, categoría y SEO (4.0273ms)
+✔ Excel: originales comerciales intactos y solo copias web en salida (8.458ms)
+✔ Excel: conserva categorías anteriores y texto UTF-8 sin corrupción (1.5238ms)
+✔ Excel: 39 rutas coherentes y sin caracteres mal codificados en HTML (531.3477ms)
+✔ el texto editorial se conserva íntegro al renderizar Markdown (4.3716ms)
+✔ el anexo se descarga por HTTP como PDF completo y las tapas son copias íntegras (112.3397ms)
+✔ ayuda conserva los contactos y no exige datos ni descarga para verlos (13.6742ms)
+✔ la descarga solo se ofrece cuando existe el anexo; siempre es gratis y directa (5.4675ms)
+✔ catálogo muestra todos los libros y destinos exactos, con pestañas protegidas (23.6942ms)
+✔ navegación global ofrece Libros y Ayuda en todas las páginas, con orden correcto (432.8042ms)
+✔ Inicio destaca ambas rutas antes del hero y usa la tapa del anexo (10.305ms)
+✔ Safari Baby tiene los seis enlaces directos autorizados y conserva sus otras tiendas (10.1565ms)
+✔ metadatos confirmados se conservan en catálogo, tarjetas y fichas (120.5237ms)
+✔ No aplica es un valor distinto de desconocido y conserva el filtrado (14.7008ms)
+✔ todas las rutas tienen SEO, semántica y acceso al contenido (359.6396ms)
+✔ rutas, anclas, estilos, scripts e imágenes internas resuelven (6409.3823ms)
+✔ imágenes con alternativas, dimensiones y activos web pequeños (550.4374ms)
+✔ enlaces que abren pestañas protegen opener y avisan al lector (541.4114ms)
+✔ se preservan secciones históricas y se agrega privacidad de Biblia Viva (331.1189ms)
+✔ portada simplificada: cuatro compras y navegación por anclas (13.3418ms)
+✔ sitemap incluye todas las rutas y no usa ofertas inventadas (172.4752ms)
+✔ servidor local: rutas HTTP, redirección, 404, HEAD y protección de archivos (1041.0859ms)
+✔ ebooks para adultos mayores: ediciones únicas, formatos y enlaces sin intercambiar (46.2461ms)
+✔ portadas originales conservadas y copias web asociadas a cada edición (68.4985ms)
+✔ estado comercial y precio no se inventan ante datos pendientes (20.1629ms)
+✔ portadas ausentes no heredan imagen de otro producto al compartir (129.1573ms)
+✔ siete portadas conservan originales, asociación y exclusión de originales en dist (66.1917ms)
+✔ workflow válido con permisos mínimos separados por trabajo (2.3622ms)
+✔ subida y despliegue solo se permiten en main por push o ejecución manual (44.7799ms)
+✔ solo se sube dist después de construir, validar y probar (0.7647ms)
+ℹ tests 86
+ℹ suites 0
+ℹ pass 86
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 52099.7781
