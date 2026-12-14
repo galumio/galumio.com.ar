@@ -1,6 +1,6 @@
-# Estadísticas: preparación sin publicar
+# Estadísticas: Cloudflare Web Analytics
 
-Rama `feat/estadisticas`, desde main `60b7bcd`. No integrar ni publicar antes de que Gastón cargue el token real.
+Rama `feat/estadisticas`, desde main `60b7bcd`. Gastón aportó el token real y autorizó la integración y publicación después de las pruebas.
 
 ## Auditoría
 
@@ -8,7 +8,7 @@ No se encontró integración de Google Analytics, Cloudflare Web Analytics, Goat
 
 ## Preparación
 
-`data/analytics.json` contiene el único marcador configurable: `TOKEN_CLOUDFLARE`. El generador añade el snippet de Cloudflare a todos los HTML públicos, incluidas páginas históricas y 404. Con el marcador, el snippet queda comentado: no se contacta Cloudflare. Al poner el token real y reconstruir, se activa el módulo oficial con `spa: false` (sitio estático). No se agregó banner ni almacenamiento de cookies.
+`data/analytics.json` centraliza el token público de Web Analytics, ya configurado. `TOKEN_CLOUDFLARE` es el marcador inactivo que se usó durante la preparación. El generador añade el snippet de Cloudflare a todos los HTML públicos, incluidas páginas históricas y 404. Con el marcador, el snippet queda comentado: no se contacta Cloudflare. Al poner el token real y reconstruir, se activa el módulo oficial con `spa: false` (sitio estático). No se agregó banner ni almacenamiento de cookies.
 
 El token de Web Analytics es el identificador público que aparece en el snippet; no es una API key de la cuenta. Nunca pegar una credencial de API en este archivo.
 
