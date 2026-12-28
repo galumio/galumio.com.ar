@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { distRoot } from './public-output.mjs';
-const types={'.pdf':'application/pdf','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.avif':'image/avif','.gif':'image/gif','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8'};
+const types={'.mp3':'audio/mpeg','.pdf':'application/pdf','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.avif':'image/avif','.gif':'image/gif','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8'};
 export function createServer({directory=distRoot}={}){
  const publicRoot=path.resolve(directory);
  return http.createServer(async(req,res)=>{
@@ -23,6 +23,23 @@ export function createServer({directory=distRoot}={}){
    const realRoot=await fs.realpath(publicRoot);const realTarget=await fs.realpath(target);
    if(!realTarget.startsWith(realRoot+path.sep)){res.writeHead(403);res.end();return;}
    const body=await fs.readFile(target);
+   if(path.extname(target)==='.mp3'){
+    const headers={'Content-Type':'audio/mpeg','Accept-Ranges':'bytes','Cache-Control':'no-store'};
+    const range=req.method==='GET' && req.headers.range;
+    if(range){
+     const match=/^bytes=(\d*)-(\d*)$/.exec(range);
+     let start=0,end=body.length-1;
+     if(match && (match[1] || match[2])){
+      start=match[1]?Number(match[1]):Math.max(0,body.length-Number(match[2]));
+      end=match[1] && match[2]?Math.min(Number(match[2]),end):end;
+     }
+     if(!match || (!match[1] && !match[2]) || !Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start>end || start>=body.length){
+      res.writeHead(416,{...headers,'Content-Range':`bytes */${body.length}`});res.end();return;
+     }
+     res.writeHead(206,{...headers,'Content-Length':end-start+1,'Content-Range':`bytes ${start}-${end}/${body.length}`});res.end(body.subarray(start,end+1));return;
+    }
+    res.writeHead(200,{...headers,'Content-Length':body.length});res.end(req.method==='HEAD'?undefined:body);return;
+   }
    res.writeHead(200,{'Content-Type':types[path.extname(target)]||'text/plain; charset=utf-8','Content-Length':body.length,'Cache-Control':'no-store'});res.end(req.method==='HEAD'?undefined:body);
   }catch{await notFound();}
  });

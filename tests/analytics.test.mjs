@@ -8,8 +8,8 @@ import {annexLandingUrl} from '../templates/annex.mjs';
 import {annexUrl} from '../data/books.mjs';
 import {createServer} from '../scripts/serve.mjs';
 const withoutComments=html=>html.replace(/<!--[\s\S]*?-->/g,'');
-test('Cloudflare se prepara una sola vez en cada HTML, incluidas páginas históricas y 404',()=>{
- for(const file of publicPlan().files.filter(f=>f.endsWith('.html'))){
+test('Cloudflare se prepara una sola vez fuera de audiolibros, incluidas páginas históricas y 404',()=>{
+ for(const file of publicPlan().files.filter(f=>f.endsWith('.html') && !f.startsWith('escuchar/'))){
   const html=fs.readFileSync(path.join(distRoot,file),'utf8');
   assert.equal((html.match(/static.cloudflareinsights.com\/beacon.min.js/g)||[]).length,1,file);
  }

@@ -1,3 +1,4 @@
+import { listeningRoutes } from '../data/audiobooks.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -41,10 +42,10 @@ test('Excel: conserva categorías anteriores y texto UTF-8 sin corrupción',()=>
  }
 });
 
-test('Excel: 39 rutas coherentes y sin caracteres mal codificados en HTML',()=>{
+test('Excel: rutas coherentes y sin caracteres mal codificados en HTML',()=>{
  const htmlFiles=[];
  function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else if(e.name.endsWith('.html'))htmlFiles.push(p);}}
- walk(distRoot);assert.equal(htmlFiles.length,40); // 39 páginas y 404.
+ walk(distRoot);assert.equal(htmlFiles.length,40 + listeningRoutes.length); // 39 páginas existentes, audiolibros y 404.
  const sitemap=read('sitemap.xml');assert.equal([...sitemap.matchAll(/<loc>/g)].length,38);
  for(const file of htmlFiles)assert.doesNotMatch(fs.readFileSync(file,'utf8'),/\uFFFD|\u00C3[\u0080-\u00BF]|\u00C2[\u0080-\u00BF]/,file);
  for(const id of ['photography-job-payment-tracker','service-estimate-profit-manager']){

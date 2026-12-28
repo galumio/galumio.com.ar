@@ -1,3 +1,4 @@
+import { listeningRoutes, audioFiles } from '../data/audiobooks.mjs';
 import { annexLandingUrl } from '../templates/annex.mjs';
 import { books, annexSource, annexUrl, annexImage } from '../data/books.mjs';
 import fs from 'node:fs';
@@ -53,7 +54,7 @@ export function resetDist(target = distRoot) {
 export function publicPlan(data = loadCatalog()) {
   const manifestPath = assertRegularSource('assets/images/catalog/manifest.json');
   const manifest = JSON.parse(fs.readFileSync(manifestPath,'utf8').replace(/^\uFEFF/,'')).filter(image=>image.file!=='leo-bilingual-bundle.jpg');
-  const assets = new Set(['assets/css/reading.css','app-ads.txt','assets/css/site.css','assets/css/legacy.css','assets/js/site.js']);
+  const assets = new Set(['assets/css/listening.css','assets/css/reading.css','app-ads.txt','assets/css/site.css','assets/css/legacy.css','assets/js/site.js']);
   for (const image of manifest) {
     if (!/^[a-z0-9-]+\.jpg$/.test(image.file)) throw new Error('Nombre de imagen inválido en manifest');
     assets.add('assets/images/catalog/'+image.file);
@@ -67,11 +68,11 @@ export function publicPlan(data = loadCatalog()) {
   for (const book of books) { if(book.image) assets.add(book.image.display.slice(1)); }
   assets.add(annexImage.display.slice(1));
   const downloads = fs.existsSync(path.join(root,annexSource)) ? [{source:annexSource,target:annexUrl.slice(1)}] : [];
-  const routes = [annexLandingUrl, '/ayuda/', '/libros/', '/', '/tienda/', '/apps-y-juegos/', '/links/', ...data.categories.map(c=>'/'+c.id+'/'), ...data.products.filter(isPublicProduct).map(p=>'/productos/'+p.slug+'/'), ...legacyRoutes.map(p=>'/'+p), ...data.projects.filter(p=>p.public && !legacyRoutes.includes(p.detailPath.slice(1))).map(p=>p.detailPath)];
-  const files = [...routes.map(r=>r.slice(1)+'index.html'), '404.html','sitemap.xml','robots.txt','CNAME','.nojekyll', ...assets, ...downloads.map(d=>d.target)];
+  const routes = [...listeningRoutes,annexLandingUrl, '/ayuda/', '/libros/', '/', '/tienda/', '/apps-y-juegos/', '/links/', ...data.categories.map(c=>'/'+c.id+'/'), ...data.products.filter(isPublicProduct).map(p=>'/productos/'+p.slug+'/'), ...legacyRoutes.map(p=>'/'+p), ...data.projects.filter(p=>p.public && !legacyRoutes.includes(p.detailPath.slice(1))).map(p=>p.detailPath)];
+  const files = [...routes.map(r=>r.slice(1)+'index.html'), '404.html','sitemap.xml','robots.txt','CNAME','.nojekyll', ...assets, ...downloads.map(d=>d.target), ...audioFiles.map(d=>d.target)];
   if (new Set(files).size !== files.length) throw new Error('Rutas de salida duplicadas');
   for (const file of files) inside(distRoot,file);
-  return { files:files.sort(), assets:[...assets].sort(), routes, indexableRoutes:routes.filter(route=>route!==annexLandingUrl), manifest, downloads };
+  return { files:files.sort(), assets:[...assets].sort(), routes, indexableRoutes:routes.filter(route=>route!==annexLandingUrl && !listeningRoutes.includes(route)), manifest, downloads };
 }
 export function copyPublicAssets(plan) {
   for (const file of [...plan.assets,'CNAME']) {
@@ -83,6 +84,10 @@ export function copyPublicAssets(plan) {
   for (const file of plan.downloads) {
     const source=assertRegularSource(file.source);
     if(!fs.readFileSync(source).subarray(0,5).equals(Buffer.from('%PDF-'))) throw new Error('El anexo debe ser un PDF válido');
+    const target=inside(distRoot,file.target);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(source,target);
+  }
+  for (const file of audioFiles) {
+    const source=assertRegularSource(file.source);
     const target=inside(distRoot,file.target);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(source,target);
   }
   fs.writeFileSync(path.join(distRoot,'.nojekyll'),'');
