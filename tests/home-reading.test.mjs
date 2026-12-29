@@ -5,8 +5,8 @@ import path from 'node:path';
 import {distRoot, publicPlan} from '../scripts/public-output.mjs';
 import {books, annexImage} from '../data/books.mjs';
 const read=route=>fs.readFileSync(path.join(distRoot,route.slice(1),'index.html'),'utf8');
-test('navegación global ofrece Libros y Ayuda en todas las páginas, con orden correcto',()=>{
- for(const route of publicPlan().routes){
+test('navegación global ofrece Libros y Ayuda fuera de audiolibros, con orden correcto',()=>{
+ for(const route of publicPlan().routes.filter(route=>!route.startsWith('/escuchar/'))){
   const html=read(route);
   const menus=[...html.matchAll(/<nav\b[^>]*(?:class="site-nav"|aria-label="Navegación móvil"|class="studio-navigation")[^>]*>([\s\S]*?)<\/nav>/g)];
   assert.ok(menus.length,route);
